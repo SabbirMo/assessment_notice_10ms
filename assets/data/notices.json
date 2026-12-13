@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Weekly quiz announced",
+      "title_bn": "সাপ্তাহিক কুইজ ঘোষণা",
+      "body_en": "The weekly quiz will be available from Thursday.",
+      "body_bn": "সাপ্তাহিক কুইজ বৃহস্পতিবার থেকে দেওয়া হবে।",
+      "published_at": "08:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "Science class reminder",
+      "title_bn": "বিজ্ঞান ক্লাসের অনুস্মারক",
+      "body_en": "Join the Science class on time.",
+      "body_bn": "সময়মতো বিজ্ঞান ক্লাসে যোগ দাও।",
+      "published_at": "09:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "New learning resources",
+      "title_bn": "নতুন শিক্ষার উপকরণ",
+      "body_en": "New learning resources have been added to your course.",
+      "body_bn": "তোমার কোর্সে নতুন শিক্ষার উপকরণ যোগ করা হয়েছে।",
+      "published_at": "10:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Assignment submission deadline",
+      "title_bn": "অ্যাসাইনমেন্ট জমা দেওয়ার শেষ সময়",
+      "body_en": "Submit your assignment before the deadline.",
+      "body_bn": "শেষ সময়ের আগে তোমার অ্যাসাইনমেন্ট জমা দাও।",
+      "published_at": "12:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "English live session",
+      "title_bn": "ইংরেজি লাইভ সেশন",
+      "body_en": "An English live session will be held this evening.",
+      "body_bn": "আজ সন্ধ্যায় একটি ইংরেজি লাইভ সেশন অনুষ্ঠিত হবে।",
+      "published_at": "14:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Profile information update",
+      "title_bn": "প্রোফাইল তথ্য আপডেট",
+      "body_en": "Please check that your profile information is correct.",
+      "body_bn": "তোমার প্রোফাইলের তথ্য সঠিক আছে কি না যাচাই করো।",
+      "published_at": "15:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Model test result published",
+      "title_bn": "মডেল টেস্টের ফলাফল প্রকাশ",
+      "body_en": "Your latest model test result is now available.",
+      "body_bn": "তোমার সর্বশেষ মডেল টেস্টের ফলাফল প্রকাশিত হয়েছে।",
+      "published_at": "18:00:00",
+      "is_read": true
+    }
+  ]
+}
