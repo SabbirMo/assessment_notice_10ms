@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:assessment_notice_10ms/features/notices/data/models/notice_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +13,18 @@ class NoticeMockApi {
 
   bool debugFailNextLoad = false;
   bool debugFailNextSave = false;
+
+  Future<bool> _hasInternet() async {
+    if (kIsWeb) return true;
+    try {
+      final result = await InternetAddress.lookup(
+        'google.com',
+      ).timeout(const Duration(seconds: 3));
+      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> initialize() async {
     if (isInitialized) return;
@@ -41,39 +55,47 @@ class NoticeMockApi {
     isInitialized = true;
   }
 
-  //GET /notices and GET /notices?filter=unread
+  // GET /notices and GET /notices?filter=unread
   Future<List<NoticeModel>> getNotices({bool unreadOnly = false}) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    await Future.delayed(const Duration(seconds: 5));
 
     if (debugFailNextLoad) {
       debugFailNextLoad = false;
       throw Exception('Failed to load notices');
     }
 
-    await initialize();
+    if (!await _hasInternet()) {
+      throw Exception('No internet connection');
+    }
 
+    // Comment out the lines below and uncomment `return [];` to test Empty State
+    await initialize();
     if (unreadOnly) {
       return notices.where((notice) => !notice.isRead).toList();
-    } else {
-      return List.unmodifiable(notices);
     }
+    return List.unmodifiable(notices);
+    // return [];
   }
 
-  //POST /notices/:id/read
-  Future<void> markAsRead(String noticeId) async {
+  // POST /notices/:id/read
+  Future<void> markAsRead(String noticeId) =>
+      setReadStatus(noticeId, isRead: true);
+
+  // Toggle read / unread status with persistence
+  Future<void> setReadStatus(String noticeId, {required bool isRead}) async {
     await initialize();
 
     await Future.delayed(const Duration(milliseconds: 300));
 
     if (debugFailNextSave) {
       debugFailNextSave = false;
-      throw Exception('Failed to mark notice as read');
+      throw Exception('Failed to update notice status');
     }
 
     final noticeIndex = notices.indexWhere((notice) => notice.id == noticeId);
 
     if (noticeIndex != -1) {
-      notices[noticeIndex] = notices[noticeIndex].copyWith(isRead: true);
+      notices[noticeIndex] = notices[noticeIndex].copyWith(isRead: isRead);
       await _saveReadStates();
     } else {
       throw Exception('Notice not found');

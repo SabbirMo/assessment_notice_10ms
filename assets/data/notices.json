@@ -48,7 +48,8 @@
       "body_en": "Yesterday's English class recording is now available.",
       "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
       "published_at": "19:00:00",
-      "is_read": true
+      "is_read": true,
+      "attachment_url": "https://10minuteschool.com/recordings/english-live-05"
     },
     {
       "id": "n_006",
@@ -78,7 +79,8 @@
       "body_en": "New learning resources have been added to your course.",
       "body_bn": "তোমার কোর্সে নতুন শিক্ষার উপকরণ যোগ করা হয়েছে।",
       "published_at": "10:20:00",
-      "is_read": true
+      "is_read": true,
+      "attachment_url": "https://10minuteschool.com/resources/study-guide.pdf"
     },
     {
       "id": "n_009",
@@ -88,7 +90,8 @@
       "body_en": "Submit your assignment before the deadline.",
       "body_bn": "শেষ সময়ের আগে তোমার অ্যাসাইনমেন্ট জমা দাও।",
       "published_at": "12:00:00",
-      "is_read": false
+      "is_read": false,
+      "attachment_url": "https://10minuteschool.com/assignments/submit"
     },
     {
       "id": "n_010",
@@ -118,7 +121,8 @@
       "body_en": "Your latest model test result is now available.",
       "body_bn": "তোমার সর্বশেষ মডেল টেস্টের ফলাফল প্রকাশিত হয়েছে।",
       "published_at": "18:00:00",
-      "is_read": true
+      "is_read": true,
+      "attachment_url": "https://10minuteschool.com/results/model-test-2"
     }
   ]
 }
