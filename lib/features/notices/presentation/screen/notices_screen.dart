@@ -96,6 +96,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final noticesAsync = ref.watch(filteredNoticesProvider);
     final unreadCount = ref.watch(unreadCountProvider);
     final currentFilter = ref.watch(noticeFilterStateProvider);
+    final showDataControls = !noticesAsync.isLoading && !noticesAsync.hasError;
 
     return Scaffold(
       appBar: AppBar(
@@ -107,7 +108,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
               'notices'.tr(),
               style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w700),
             ),
-            if (unreadCount > 0) ...[
+            if (showDataControls && unreadCount > 0) ...[
               SizedBox(width: 8.w),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
@@ -128,14 +129,20 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: unreadCount > 0 ? _onMarkAllRead : null,
-            style: TextButton.styleFrom(foregroundColor: AppColors.primaryTeal),
-            child: Text(
-              'mark_all_read'.tr(),
-              style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w600),
+          if (showDataControls)
+            TextButton(
+              onPressed: unreadCount > 0 ? _onMarkAllRead : null,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primaryTeal,
+              ),
+              child: Text(
+                'mark_all_read'.tr(),
+                style: TextStyle(
+                  fontSize: 13.5.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
-          ),
           IconButton(
             onPressed: _openSettings,
             icon: Icon(Icons.tune_rounded, size: 21.sp),
@@ -145,11 +152,13 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
       ),
       body: Column(
         children: [
-          NoticeFilterChips(
-            onFilterChanged: () => setState(() => _expandedId = null),
-          ),
+          if (showDataControls)
+            NoticeFilterChips(
+              onFilterChanged: () => setState(() => _expandedId = null),
+            ),
           Expanded(
             child: noticesAsync.when(
+              skipLoadingOnRefresh: false,
               loading: () => const NoticeSkeletonList(),
               error: (_, _) => Center(
                 child: Padding(

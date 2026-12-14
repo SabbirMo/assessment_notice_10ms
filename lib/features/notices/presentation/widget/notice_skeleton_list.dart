@@ -15,6 +15,7 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
+  static const _chipWidths = [52.0, 92.0, 74.0, 80.0, 78.0];
   static const _titleWidths = [150.0, 175.0, 135.0, 165.0, 145.0, 160.0];
 
   @override
@@ -51,17 +52,40 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
           stops: const [0.1, 0.5, 0.9],
         );
 
-        return ListView.separated(
+        return ListView(
           physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 24.h),
-          itemCount: widget.itemCount,
-          separatorBuilder: (_, _) => SizedBox(height: 12.h),
-          itemBuilder: (_, index) => _SkeletonCard(
-            cardBg: colors.cardBg,
-            border: colors.border,
-            gradient: shimmerGradient,
-            titleWidth: _titleWidths[index % _titleWidths.length].w,
-          ),
+          padding: EdgeInsets.only(bottom: 24.h),
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 12.h),
+              child: Wrap(
+                spacing: 8.w,
+                runSpacing: 8.h,
+                children: [
+                  for (final width in _chipWidths)
+                    Container(
+                      width: width.w,
+                      height: 34.h,
+                      decoration: BoxDecoration(
+                        gradient: shimmerGradient,
+                        borderRadius: BorderRadius.circular(100.r),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            for (var index = 0; index < widget.itemCount; index++) ...[
+              Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 8.h),
+                child: _SkeletonCard(
+                  cardBg: colors.cardBg,
+                  border: colors.border,
+                  gradient: shimmerGradient,
+                  titleWidth: _titleWidths[index % _titleWidths.length].w,
+                ),
+              ),
+            ],
+          ],
         );
       },
     );
