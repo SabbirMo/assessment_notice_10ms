@@ -11,12 +11,16 @@ A clean, single-screen Flutter notice board built with **Clean Architecture**, *
 | <img src="docs/screenshots/01_splash.png" alt="Brand Splash" width="210" /> | <img src="docs/screenshots/02_notices_list.jpg" alt="Notices List" width="210" /> | <img src="docs/screenshots/03_expanded_in_place.jpg" alt="Expanded in Place" width="210" /> | <img src="docs/screenshots/04_dark_mode_bangla.png" alt="Dark Mode & Bangla" width="210" /> |
 
 <details>
-<summary><strong>📱 View All App States (5s Skeleton, Swipe Undo, Empty, Error & Settings)</strong></summary>
+<summary><strong>📱 View All App States (5s Skeleton, Rollback, Empty, Error, Swipe Undo & Settings)</strong></summary>
 <br />
 
-| Loading Skeleton (5s) | Swipe + Undo & Filter | Unread Caught-Up | Error + Retry | Settings & Debug |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/05_loading_skeleton.png" alt="Loading Skeleton" width="175" /> | <img src="docs/screenshots/06_swipe_undo.png" alt="Swipe Undo" width="175" /> | <img src="docs/screenshots/07_empty_state.png" alt="Unread Caught-Up" width="175" /> | <img src="docs/screenshots/08_error_retry.png" alt="Error Retry" width="175" /> | <img src="docs/screenshots/09_settings_debug.png" alt="Settings & Debug Sheet" width="175" /> |
+| Loading Skeleton (5s) | Save Failed (Rollback) | Unread Caught-Up |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/05_loading_skeleton.png" alt="Loading Skeleton" width="220" /> | <img src="docs/screenshots/10_save_failed_rollback.jpg" alt="Save Failed Rollback" width="220" /> | <img src="docs/screenshots/07_empty_state.png" alt="Unread Caught-Up" width="220" /> |
+
+| Error + Retry | Swipe + Undo & Filter | Settings & Debug |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/08_error_retry.png" alt="Error Retry" width="220" /> | <img src="docs/screenshots/06_swipe_undo.png" alt="Swipe Undo" width="220" /> | <img src="docs/screenshots/09_settings_debug.png" alt="Settings & Debug Sheet" width="220" /> |
 
 </details>
 
@@ -148,4 +152,4 @@ All prompts used during development are logged one by one in [AI_USAGE_LOG.md](A
 
 ## Demo Recording
 
-- **30-Second Screen Recording:** `docs/demo_recording.mp4` *(add recording file or Drive / Loom link here)*
+- **30-Second Screen Recording (Google Drive):** [Watch Demo Video](https://drive.google.com/file/d/1e4-v0GRsPlunc_lg9k1-z8s_6SAzQy9b/view?usp=sharing)
